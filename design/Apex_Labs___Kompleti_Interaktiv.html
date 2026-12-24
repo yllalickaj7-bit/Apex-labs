@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Labs — Ekosistemi Kompleti Interaktiv</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    body {
+      font-family: 'Geist', sans-serif;
+      background-color: #ffffff;
+      color: #1e1b2e;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-mono-label {
+      font-family: 'Geist Mono', monospace;
+    }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .wordmark-gradient {
+      background: linear-gradient(90deg, #7c3aed 0%, #d946ef 60%, #6366f1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-gradient-text {
+      background: linear-gradient(90deg, #7c3aed 0%, #d946ef 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-apex {
+      border-radius: 22px;
+      background-color: #ffffff;
+      border: 1px solid #ede5ff;
+      box-shadow: 0 12px 32px -8px rgba(124, 58, 237, 0.12), 0 4px 12px -4px rgba(124, 58, 237, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-apex:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.2), 0 8px 16px -6px rgba(217, 70, 239, 0.12);
+      border-color: #d8b4fe;
+    }
+    .card-dashed-lilac {
+      border-radius: 22px;
+      background-color: #f5f0ff;
+      border: 2px dashed #c4b5fd;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card-dashed-lilac:hover {
+      transform: translateY(-3px);
+      border-color: #7c3aed;
+    }
+    .detail-gradient-header {
+      border-radius: 26px;
+      background: linear-gradient(135deg, #7c3aed 0%, #d946ef 55%, #6366f1 100%);
+      box-shadow: 0 20px 44px -12px rgba(124, 58, 237, 0.28);
+    }
+    .lilac-tile {
+      border-radius: 20px;
+      background-color: #f5f0ff;
+      border: 1px solid #e9d5ff;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .lilac-tile:hover {
+      transform: translateY(-2px);
+      border-color: #c4b5fd;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#1e1b2e] antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Unified Header -->
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-[#f5f0ff]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <button type="button" onclick="showHome()" class="font-display font-extrabold text-xl tracking-tight wordmark-gradient text-left">
+          APEX LABS
+        </button>
+
+        <nav aria-label="Navigimi kryesor" class="flex items-center gap-2 sm:gap-3">
+          <button
+            type="button"
+            onclick="showHome()"
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#f5f0ff] text-[#7c3aed] font-medium text-sm border border-[#e9d5ff] hover:bg-[#ede9fe] transition-colors"
+          >
+            <span>Shërbimet</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#d946ef]" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME PAGE -->
+    <main id="view-home" class="flex-1">
+      <!-- Hero Section with Parallax -->
+      <section class="relative overflow-hidden pt-14 pb-12 sm:pt-20 sm:pb-16 lg:pt-24 lg:pb-20">
+        <div data-parallax="0.14" class="pointer-events-none absolute -top-24 right-6 w-80 h-80 rounded-full opacity-30 blur-3xl" style="background: radial-gradient(circle, #d946ef 0%, transparent 70%);" aria-hidden="true"></div>
+        <div data-parallax="-0.1" class="pointer-events-none absolute top-10 -left-20 w-72 h-72 rounded-full opacity-25 blur-3xl" style="background: radial-gradient(circle, #6366f1 0%, transparent 70%);" aria-hidden="true"></div>
+
+        <div class="relative max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f5f0ff] border border-[#e9d5ff] text-[#7c3aed] text-xs font-semibold tracking-wide uppercase mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#7c3aed]" aria-hidden="true"></span>
+            <span>Laboratori teknologjik</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.1] text-[#1e1b2e] mb-6">
+            Ne ndërtojmë<br>
+            <span class="hero-gradient-text">gjithçka me teknologji.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-[#645e78] max-w-xl mx-auto leading-relaxed">
+            Nga uebsajtet B2B dhe arkitektura e API-ve deri te fiskalizimi i kompanive dhe menaxhimi i rrjeteve sociale — klikoni çdo kartelë për të hyrë në shërbimin përkatës.
+          </p>
+        </div>
+      </section>
+
+      <!-- Responsive Grid of Rounded White Cards -->
+      <section id="sherbimet" class="pb-20 lg:pb-28">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- 1. Webora -->
+            <button type="button" onclick="openService('webora')" class="text-left card-apex overflow-hidden flex flex-col justify-between group">
+              <div class="w-full">
+                <div class="h-1.5 w-full bg-[#7c3aed]"></div>
+                <div class="p-7">
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-[#f5f0ff] text-[#7c3aed] flex items-center justify-center">
+                      <span class="material-symbols-outlined text-2xl" aria-hidden="true">language</span>
+                    </div>
+                    <span class="font-mono-label text-xs px-3 py-1 rounded-full bg-[#f5f0ff] text-[#7c3aed] font-medium">Web</span>
+                  </div>
+                  <h2 class="font-display font-bold text-xl text-[#1e1b2e] mb-2">Webora</h2>
+                  <p class="text-sm text-[#645e78] leading-relaxed">
+                    Ndërtim uebsajtesh B2B, portale klientësh dhe platforma moderne me performancë të lartë dhe konvertim të matshëm.
+                  </p>
+                </div>
+              </div>
+              <div class="w-full px-7 pb-6 pt-3 flex items-center justify-between text-sm font-semibold text-[#7c3aed]">
+                <span>Hap shërbimin</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </button>
+
+            <!-- 2. Shega Dev -->
+            <button type="button" onclick="openService('shega-dev')" class="text-left card-apex overflow-hidden flex flex-col justify-between group">
+              <div class="w-full">
+                <div class="h-1.5 w-full bg-[#d946ef]"></div>
+                <div class="p-7">
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-[#fdf4ff] text-[#d946ef] flex items-center justify-center">
+                      <span class="material-symbols-outlined text-2xl" aria-hidden="true">api</span>
+                    </div>
+                    <span class="font-mono-label text-xs px-3 py-1 rounded-full bg-[#fdf4ff] text-[#d946ef] font-medium">Backend</span>
+                  </div>
+                  <h2 class="font-display font-bold text-xl text-[#1e1b2e] mb-2">Shega Dev</h2>
+                  <p class="text-sm text-[#645e78] leading-relaxed">
+                    Ndërtim i API-ve të sigurta dhe të dokumentuara, mikroshërbimeve dhe integrimeve me sisteme të jashtme.
+                  </p>
+                </div>
+              </div>
+              <div class="w-full px-7 pb-6 pt-3 flex items-center justify-between text-sm font-semibold text-[#d946ef]">
+                <span>Hap shërbimin</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </button>
+
+            <!-- 3. Apex Fiskalizimi -->
+            <button type="button" onclick="openService('apex-fiskalizimi')" class="text-left card-apex overflow-hidden flex flex-col justify-between group">
+              <div class="w-full">
+                <div class="h-1.5 w-full bg-[#6366f1]"></div>
+                <div class="p-7">
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-[#eef2ff] text-[#6366f1] flex items-center justify-center">
+                      <span class="material-symbols-outlined text-2xl" aria-hidden="true">receipt_long</span>
+                    </div>
+                    <span class="font-mono-label text-xs px-3 py-1 rounded-full bg-[#eef2ff] text-[#6366f1] font-medium">Fiskal</span>
+                  </div>
+                  <h2 class="font-display font-bold text-xl text-[#1e1b2e] mb-2">Apex Fiskalizimi</h2>
+                  <p class="text-sm text-[#645e78] leading-relaxed">
+                    Fiskalizim automatik i faturave për kompani, integrim direkt me POS/ERP dhe arkivim ligjor në kohë reale.
+                  </p>
+                </div>
+              </div>
+              <div class="w-full px-7 pb-6 pt-3 flex items-center justify-between text-sm font-semibold text-[#6366f1]">
+                <span>Hap shërbimin</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </button>
+
+            <!-- 4. Apex Media -->
+            <button type="button" onclick="openService('apex-media')" class="text-left card-apex overflow-hidden flex flex-col justify-between group">
+              <div class="w-full">
+                <div class="h-1.5 w-full bg-[#9333ea]"></div>
+                <div class="p-7">
+                  <div class="flex items-center justify-between mb-5">
+                    <div class="w-12 h-12 rounded-2xl bg-[#f5f0ff] text-[#9333ea] flex items-center justify-center">
+                      <span class="material-symbols-outlined text-2xl" aria-hidden="true">campaign</span>
+                    </div>
+                    <span class="font-mono-label text-xs px-3 py-1 rounded-full bg-[#f5f0ff] text-[#9333ea] font-medium">Social</span>
+                  </div>
+                  <h2 class="font-display font-bold text-xl text-[#1e1b2e] mb-2">Apex Media</h2>
+                  <p class="text-sm text-[#645e78] leading-relaxed">
+                    Menaxhim strategjik i rrjeteve sociale, prodhim përmbajtjeje dhe fushata të paguara me fokus në rritje reale.
+                  </p>
+                </div>
+              </div>
+              <div class="w-full px-7 pb-6 pt-3 flex items-center justify-between text-sm font-semibold text-[#9333ea]">
+                <span>Hap shërbimin</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </button>
+
+            <!-- 5. Dashed Lilac Card -->
+            <button type="button" onclick="openService('coming-soon')" class="text-left card-dashed-lilac p-7 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+              <div class="w-full">
+                <div class="flex items-center justify-between mb-5">
+                  <div class="w-12 h-12 rounded-2xl bg-white text-[#7c3aed] flex items-center justify-center border border-[#e9d5ff]">
+                    <span class="material-symbols-outlined text-2xl" aria-hidden="true">add_circle</span>
+                  </div>
+                  <span class="font-mono-label text-xs px-3 py-1 rounded-full bg-white text-[#7c3aed] border border-[#e9d5ff] font-medium">Së shpejti</span>
+                </div>
+                <h2 class="font-display font-bold text-xl text-[#1e1b2e] mb-2">Të tjera / Së shpejti</h2>
+                <p class="text-sm text-[#645e78] leading-relaxed max-w-lg">
+                  Laboratorë të rinj për automatizime AI, aplikacione mobile dhe infrastrukturë cloud janë në zhvillim e sipër brenda ekosistemit Apex Labs.
+                </p>
+              </div>
+              <div class="pt-5 flex items-center gap-2 text-xs font-mono-label text-[#7c3aed]">
+                <span class="w-2 h-2 rounded-full bg-[#d946ef]" aria-hidden="true"></span>
+                <span>APEX CLOUD &amp; AI · APEX MOBILE · SHIKO DETAJET →</span>
+              </div>
+            </button>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: SERVICE DETAIL PAGE -->
+    <main id="view-detail" hidden class="flex-1 py-8 sm:py-12">
+      <div class="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8">
+
+        <!-- Top Back & Switcher Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-7">
+          <button type="button" onclick="showHome()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#f5f0ff] text-[#7c3aed] text-sm font-semibold border border-[#e9d5ff] hover:bg-[#ede9fe] transition-colors">
+            <span>← Kryefaqja</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openService('webora')" id="pill-webora" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">Webora</button>
+            <button type="button" onclick="openService('shega-dev')" id="pill-shega-dev" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">Shega Dev</button>
+            <button type="button" onclick="openService('apex-fiskalizimi')" id="pill-apex-fiskalizimi" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">Apex Fiskalizimi</button>
+            <button type="button" onclick="openService('apex-media')" id="pill-apex-media" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors">Apex Media</button>
+          </div>
+        </div>
+
+        <!-- Large Gradient Header Block -->
+        <section id="hero-block" class="detail-gradient-header p-8 sm:p-12 text-white mb-10">
+          <span id="service-tag" class="inline-block font-mono-label text-xs uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-white mb-5">
+            WEB
+          </span>
+          <h1 id="service-title" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-4">
+            Titulli
+          </h1>
+          <p id="service-lead" class="text-base sm:text-lg text-white/90 max-w-2xl leading-relaxed">
+            Përshkrimi
+          </p>
+        </section>
+
+        <!-- Lilac Feature Tiles with Colored Dots -->
+        <section class="mb-10">
+          <h2 class="font-display font-bold text-xl text-[#1e1b2e] mb-5">Çfarë përfshihet në këtë laborator</h2>
+          <div id="feature-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </section>
+
+        <!-- Interactive Lab Extra Block (API Tester / Pricing / Specs) -->
+        <section id="lab-interactive" class="rounded-[22px] border border-[#e9d5ff] bg-white p-6 sm:p-8 shadow-sm"></section>
+
+      </div>
+    </main>
+
+    <!-- Lilac Footer -->
+    <footer class="bg-[#f5f0ff] border-t border-[#e9d5ff]">
+      <div class="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="showHome()" class="font-display font-extrabold text-base wordmark-gradient">APEX LABS</button>
+          <span class="text-sm text-[#645e78]">· Ekosistemi teknologjik</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 text-sm font-medium text-[#645e78]">
+          <button type="button" onclick="openService('webora')" class="hover:text-[#7c3aed] transition-colors">Webora</button>
+          <button type="button" onclick="openService('shega-dev')" class="hover:text-[#d946ef] transition-colors">Shega Dev</button>
+          <button type="button" onclick="openService('apex-fiskalizimi')" class="hover:text-[#6366f1] transition-colors">Apex Fiskalizimi</button>
+          <button type="button" onclick="openService('apex-media')" class="hover:text-[#9333ea] transition-colors">Apex Media</button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const services = {
+      'webora': {
+        tag: 'WEB · B2B WEBSITES',
+        title: 'Webora — Uebsajte B2B dhe portale moderne',
+        lead: 'Ndërtojmë uebsajte korporative me shpejtësi nën një sekondë, arkitekturë të pastër dhe integrime direkte me sistemet tuaja të brendshme.',
+        gradient: 'linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #d946ef 100%)',
+        features: [
+          { dot: '#7c3aed', title: 'Arkitekturë Next.js & Edge', desc: 'Faqe ultra të shpejta me renditje të lartë në Google dhe ngarkim të menjëhershëm në çdo pajisje.' },
+          { dot: '#d946ef', title: 'Portale Klientësh B2B', desc: 'Zona të dedikuara për porosi me shumicë, shkarkim faturash dhe menaxhim partnerësh.' },
+          { dot: '#6366f1', title: 'Sistem Dizajni i Personalizuar', desc: 'Komponentë të unifikuar, tipografi e qartë dhe animacione të lehta që pasqyrojnë identitetin tuaj.' },
+          { dot: '#7c3aed', title: 'Lidhje me Shega Dev & ERP', desc: 'Sinkronizim automatik i stokut, çmimeve dhe të dhënave të klientëve në kohë reale.' }
+        ],
+        extra: `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div>
+              <span class="font-mono-label text-xs text-[#7c3aed] uppercase">PROCESI NË 4 FAZA</span>
+              <h3 class="font-display font-bold text-lg text-[#1e1b2e]">Nga ideja në lansim brenda 3–5 javësh</h3>
+            </div>
+            <span class="font-mono-label text-xs px-3 py-1 rounded-full bg-[#f5f0ff] text-[#7c3aed]">Lighthouse 99/100</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-[#f5f0ff]"><span class="font-mono-label text-xs text-[#7c3aed] block mb-1">01 · ARKITEKTURA</span><p class="text-xs text-[#645e78]">Hartëzimi i rrjedhës B2B dhe strukturës së të dhënave.</p></div>
+            <div class="p-4 rounded-2xl bg-[#f5f0ff]"><span class="font-mono-label text-xs text-[#d946ef] block mb-1">02 · DIZAJNI</span><p class="text-xs text-[#645e78]">Sistem dizajni dhe prototip interaktiv.</p></div>
+            <div class="p-4 rounded-2xl bg-[#f5f0ff]"><span class="font-mono-label text-xs text-[#6366f1] block mb-1">03 · ZHVILLIMI</span><p class="text-xs text-[#645e78]">Next.js, Edge CDN dhe lidhje API.</p></div>
+            <div class="p-4 rounded-2xl bg-[#f5f0ff]"><span class="font-mono-label text-xs text-[#7c3aed] block mb-1">04 · SLA</span><p class="text-xs text-[#645e78]">Monitorim 24/7 dhe mirëmbajtje aktive.</p></div>
+          </div>
+        `
+      },
+      'shega-dev': {
+        tag: 'BACKEND · API ENGINEERING',
+        title: 'Shega Dev — API të sigurta dhe të dokumentuara',
+        lead: 'Arkitekturë REST, GraphQL dhe mikroshërbime me latencë minimale, autentikim të avancuar dhe dokumentim automatik OpenAPI.',
+        gradient: 'linear-gradient(135deg, #d946ef 0%, #7c3aed 60%, #6366f1 100%)',
+        features: [
+          { dot: '#d946ef', title: 'REST & GraphQL Gateways', desc: 'Pika hyrëse të optimizuara me rate limiting, caching inteligjent dhe latencë nën 18ms.' },
+          { dot: '#7c3aed', title: 'Siguri OAuth2 & mTLS', desc: 'Mbrojtje e nivelit bankar për çdo kërkesë me rotacion automatik të çelësave.' },
+          { dot: '#6366f1', title: 'Dokumentim Interaktiv OpenAPI', desc: 'SDK të gatshme dhe sandbox testimi për ekipet e zhvillimit dhe partnerët.' },
+          { dot: '#d946ef', title: 'Webhooks & Event Streams', desc: 'Njoftime në kohë reale me ritransmetim automatik dhe monitorim të plotë.' }
+        ],
+        extra: `
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <span class="font-mono-label text-xs text-[#d946ef] uppercase">LIVE API SANDBOX</span>
+            <div class="flex gap-2">
+              <button type="button" onclick="setSnippet('fiscal')" class="px-3 py-1 rounded-full text-xs font-mono-label bg-[#f5f0ff] text-[#7c3aed] hover:bg-[#ede9fe]">POST /v1/fiscal</button>
+              <button type="button" onclick="setSnippet('sync')" class="px-3 py-1 rounded-full text-xs font-mono-label bg-[#fdf4ff] text-[#d946ef] hover:bg-[#fae8ff]">GET /v1/b2b/sync</button>
+            </div>
+          </div>
+          <pre id="api-sandbox-code" class="p-5 rounded-2xl bg-[#f5f0ff] text-[#1e1b2e] font-mono-label text-xs overflow-x-auto">{
+  "status": "fiscalized",
+  "nivf": "8f4b2c91-0e12-4a8d-9310-apex",
+  "company_nipt": "K81920412B",
+  "latency_ms": 14
+}</pre>
+        `
+      },
+      'apex-fiskalizimi': {
+        tag: 'FISKAL · FISKALIZIM KOMPANISH',
+        title: 'Apex Fiskalizimi — Faturim ligjor në kohë reale',
+        lead: 'Zgjidhje e certifikuar për fiskalizimin e faturave B2B dhe B2C, me nënshkrim elektronik automatik dhe arkivim 10-vjeçar.',
+        gradient: 'linear-gradient(135deg, #6366f1 0%, #7c3aed 60%, #d946ef 100%)',
+        features: [
+          { dot: '#6366f1', title: 'Lidhje Direkte Tatimore', desc: 'Fiskalizim i menjëhershëm i çdo fature me gjenerim automatik të NIVF dhe kodit QR.' },
+          { dot: '#7c3aed', title: 'Integrim me POS & ERP', desc: 'Lidhet pa vështirësi me sistemet ekzistuese të arkës, magazinës dhe kontabilitetit.' },
+          { dot: '#d946ef', title: 'Modalitet Offline & Sinkronizim', desc: 'Faturimi vazhdon edhe pa internet dhe sinkronizohet automatikisht sapo rikthehet lidhja.' },
+          { dot: '#6366f1', title: 'Arkivim i Sigurt 10-Vjeçar', desc: 'Ruajtje e enkriptuar e çdo dokumenti me kërkim të shpejtë sipas NIPT-it ose datës.' }
+        ],
+        extra: `
+          <h3 class="font-display font-bold text-lg text-[#1e1b2e] mb-4">Planet e Fiskalizimit për Kompani</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-[#f5f0ff] flex flex-col justify-between">
+              <div><span class="font-mono-label text-xs text-[#6366f1]">BIZNES I VOGËL</span><p class="font-display font-bold text-2xl text-[#1e1b2e] mt-1">€19<span class="text-xs font-normal text-[#645e78]"> / muaj</span></p></div>
+              <p class="text-xs text-[#645e78] mt-3">Deri në 2 arka · Web POS · Arkivim 10-vjeçar</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#eef2ff] border border-[#c7d2fe] flex flex-col justify-between">
+              <div><span class="font-mono-label text-xs text-[#6366f1]">KOMPANI B2B</span><p class="font-display font-bold text-2xl text-[#1e1b2e] mt-1">€49<span class="text-xs font-normal text-[#645e78]"> / muaj</span></p></div>
+              <p class="text-xs text-[#645e78] mt-3">Deri në 10 pika · ERP + REST API · 99.99% SLA</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-[#f5f0ff] flex flex-col justify-between">
+              <div><span class="font-mono-label text-xs text-[#7c3aed]">ENTERPRISE GROUP</span><p class="font-display font-bold text-2xl text-[#1e1b2e] mt-1">Custom</p></div>
+              <p class="text-xs text-[#645e78] mt-3">Pa limit · Multi-NIPT · Dedicated Gateway</p>
+            </div>
+          </div>
+        `
+      },
+      'apex-media': {
+        tag: 'SOCIAL · SOCIAL MEDIA MANAGEMENT',
+        title: 'Apex Media — Menaxhim strategjik i rrjeteve sociale',
+        lead: 'Strategji përmbajtjeje, dizajn vizual, menaxhim komuniteti dhe fushata të paguara për marka që duan rritje të matshme.',
+        gradient: 'linear-gradient(135deg, #9333ea 0%, #d946ef 55%, #7c3aed 100%)',
+        features: [
+          { dot: '#9333ea', title: 'Kalendar & Prodhim Përmbajtjeje', desc: 'Planifikim mujor, Reels, karuselë grafikë dhe copywriting i përshtatur për audiencën.' },
+          { dot: '#d946ef', title: 'Meta, LinkedIn & TikTok Ads', desc: 'Fushata të targetuara me testim A/B dhe optimizim të vazhdueshëm të buxhetit.' },
+          { dot: '#6366f1', title: 'Menaxhim Komuniteti 24/7', desc: 'Përgjigje të shpejta në mesazhe dhe komente me ton komunikimi konsistent.' },
+          { dot: '#7c3aed', title: 'Raportim Javor i ROI-t', desc: 'Metrika të qarta për rritjen organike, konvertimet dhe koston për klient.' }
+        ],
+        extra: `
+          <h3 class="font-display font-bold text-lg text-[#1e1b2e] mb-4">Paketat Mujore</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-[#f5f0ff]"><span class="font-mono-label text-xs text-[#9333ea]">STARTER · €490/m</span><p class="text-xs text-[#645e78] mt-2">12 postime mujore, dizajn grafik dhe menaxhim bazë.</p></div>
+            <div class="p-5 rounded-2xl bg-[#fdf4ff] border border-[#f5d0fe]"><span class="font-mono-label text-xs text-[#d946ef]">GROWTH · €890/m</span><p class="text-xs text-[#645e78] mt-2">Reels, Meta/LinkedIn Ads dhe optimizim konvertimesh.</p></div>
+            <div class="p-5 rounded-2xl bg-[#f5f0ff]"><span class="font-mono-label text-xs text-[#7c3aed]">STUDIO · €1,490/m</span><p class="text-xs text-[#645e78] mt-2">Xhirime mujore në teren dhe lidhje me Webora.</p></div>
+          </div>
+        `
+      },
+      'coming-soon': {
+        tag: 'SË SHPEJTI · LABORATORË TË RINJ',
+        title: 'Apex Cloud & AI dhe Apex Mobile',
+        lead: 'Ekipi ynë po zgjeron ekosistemin me dy laboratorë të rinj për automatizime inteligjente dhe aplikacione native iOS/Android.',
+        gradient: 'linear-gradient(135deg, #7c3aed 0%, #6366f1 100%)',
+        features: [
+          { dot: '#7c3aed', title: 'Apex Cloud & AI', desc: 'Infrastrukturë Kubernetes, Terraform dhe integrim i modeleve LLM për proceset e brendshme.' },
+          { dot: '#d946ef', title: 'Apex Mobile Apps', desc: 'Aplikacione iOS dhe Android me Swift, Kotlin dhe Flutter të lidhura direkt me Shega Dev.' }
+        ],
+        extra: `
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-[#645e78]">Dëshironi akses të hershëm për projektin tuaj të ardhshëm? Na shkruani te <strong>hello@apexlabs.io</strong>.</p>
+            <button type="button" onclick="showHome()" class="px-5 py-2.5 rounded-full bg-[#7c3aed] text-white text-sm font-semibold">Kthehu te Shërbimet</button>
+          </div>
+        `
+      }
+    };
+
+    const snippets = {
+      fiscal: `{
+  "status": "fiscalized",
+  "nivf": "8f4b2c91-0e12-4a8d-9310-apex",
+  "company_nipt": "K81920412B",
+  "latency_ms": 14
+}`,
+      sync: `{
+  "warehouse": "PRN-01",
+  "skus_updated": 1420,
+  "erp_status": "synchronized",
+  "latency_ms": 22
+}`
+    };
+
+    function setSnippet(key) {
+      const el = document.getElementById('api-sandbox-code');
+      if (el) el.textContent = snippets[key];
+    }
+
+    function showHome() {
+      document.getElementById('view-detail').hidden = true;
+      document.getElementById('view-home').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openService(key) {
+      const s = services[key] || services['webora'];
+      document.getElementById('hero-block').style.background = s.gradient;
+      document.getElementById('service-tag').textContent = s.tag;
+      document.getElementById('service-title').textContent = s.title;
+      document.getElementById('service-lead').textContent = s.lead;
+
+      document.getElementById('feature-grid').innerHTML = s.features.map(f => `
+        <div class="lilac-tile p-6">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-3 h-3 rounded-full" style="background-color: ${f.dot};" aria-hidden="true"></span>
+            <h3 class="font-display font-bold text-base text-[#1e1b2e]">${f.title}</h3>
+          </div>
+          <p class="text-sm text-[#645e78] leading-relaxed">${f.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('lab-interactive').innerHTML = s.extra;
+
+      ['webora', 'shega-dev', 'apex-fiskalizimi', 'apex-media'].forEach(k => {
+        const btn = document.getElementById('pill-' + k);
+        if (!btn) return;
+        if (k === key) {
+          btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#7c3aed] text-white transition-colors';
+        } else {
+          btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#f5f0ff] text-[#645e78] hover:text-[#7c3aed] transition-colors';
+        }
+      });
+
+      document.getElementById('view-home').hidden = true;
+      document.getElementById('view-detail').hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        document.querySelectorAll('[data-parallax]').forEach(el => {
+          const speed = parseFloat(el.getAttribute('data-parallax')) || 0;
+          el.style.transform = `translate3d(0, ${Math.round(y * speed)}px, 0)`;
+        });
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>

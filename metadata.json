@@ -1,0 +1,6 @@
+{
+  "name": "Apex Labs — Ekosistemi Kompleti Interaktiv",
+  "description": "Ekosistemi teknologjik Apex Labs: Webora, Shega Dev, Apex Fiskalizimi, Apex Media dhe laboratorë të rinj në zhvillim.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

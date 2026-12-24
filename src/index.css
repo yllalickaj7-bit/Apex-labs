@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Geist', sans-serif;
+    background-color: #ffffff;
+    color: #1e1b2e;
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark body {
+    background-color: #0b0a14;
+    color: #f4f2ff;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-mono-label {
+  font-family: 'Geist Mono', monospace;
+}
+
+.wordmark-gradient {
+  background: linear-gradient(90deg, #7c3aed 0%, #d946ef 60%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.dark .wordmark-gradient {
+  background: linear-gradient(90deg, #a78bfa 0%, #f0abfc 55%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-gradient-text {
+  background: linear-gradient(90deg, #7c3aed 0%, #d946ef 55%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html.dark .hero-gradient-text {
+  background: linear-gradient(90deg, #a78bfa 0%, #f0abfc 55%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-apex {
+  border-radius: 22px;
+  background-color: #ffffff;
+  border: 1px solid #ede5ff;
+  box-shadow: 0 12px 32px -8px rgba(124, 58, 237, 0.10), 0 4px 12px -4px rgba(124, 58, 237, 0.05);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-apex:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px -12px rgba(124, 58, 237, 0.18), 0 8px 18px -6px rgba(217, 70, 239, 0.12);
+  border-color: #d8b4fe;
+}
+
+html.dark .card-apex {
+  background-color: #131122;
+  border-color: #272244;
+  box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .card-apex:hover {
+  border-color: #7c3aed;
+  box-shadow: 0 20px 44px -12px rgba(124, 58, 237, 0.28);
+}
+
+.detail-gradient-header {
+  border-radius: 26px;
+  box-shadow: 0 20px 44px -12px rgba(124, 58, 237, 0.28);
+}
+
+.lilac-tile {
+  border-radius: 20px;
+  background-color: #f5f0ff;
+  border: 1px solid #e9d5ff;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.lilac-tile:hover {
+  transform: translateY(-2px);
+  border-color: #c4b5fd;
+}
+
+html.dark .lilac-tile {
+  background-color: #1a1730;
+  border-color: #2d2750;
+}
+
+html.dark .lilac-tile:hover {
+  border-color: #7c3aed;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.subtle-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+html.dark .subtle-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.06) 1px, transparent 1px);
+}
+
+/* Range input styling */
+input[type='range'].apex-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #e9d5ff;
+  outline: none;
+}
+
+html.dark input[type='range'].apex-range {
+  background: #2d2750;
+}
+
+input[type='range'].apex-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #7c3aed;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.45);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-apex,
+  .lilac-tile {
+    transition: none;
+  }
+
+  .card-apex:hover,
+  .lilac-tile:hover {
+    transform: none;
+  }
+}
