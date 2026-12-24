@@ -121,7 +121,7 @@ export function ServiceDetailPage({
             </button>
             {serviceId === 'apex-fiskalizimi' && (
               <a
-                href="/fiskal-app.html"
+                href="https://apexfiskalizimi.vercel.app"
                 className="px-5 py-2.5 rounded-full bg-[#1e1b2e] text-white text-sm font-semibold hover:bg-[#2a2545] transition-colors"
               >
                 Provoje
