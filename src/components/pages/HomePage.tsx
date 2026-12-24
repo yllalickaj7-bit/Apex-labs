@@ -205,7 +205,7 @@ export function HomePage({ t, onNavigate }: HomePageProps) {
                 </button>
                 {meta.id === 'apex-fiskalizimi' && (
                   <a
-                    href="/fiskal-app.html"
+                    href="https://apexfiskalizimi.vercel.app"
                     className="text-center rounded-xl py-3 font-semibold text-white"
                     style={{ backgroundColor: meta.accent }}
                   >
