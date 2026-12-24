@@ -119,6 +119,14 @@ export function ServiceDetailPage({
             >
               {t.nav.contact}
             </button>
+            {serviceId === 'apex-fiskalizimi' && (
+              <a
+                href="/fiskal-app.html"
+                className="px-5 py-2.5 rounded-full bg-[#1e1b2e] text-white text-sm font-semibold hover:bg-[#2a2545] transition-colors"
+              >
+                Provoje
+              </a>
+            )}
           </div>
         </section>
 
