@@ -161,8 +161,8 @@ export function HomePage({ t, onNavigate }: HomePageProps) {
             {filteredServices.map((meta) => {
               const copy = t.services[meta.id as ServiceRouteId];
               return (
+                <div key={meta.id} className={meta.id === 'apex-fiskalizimi' ? 'flex flex-col gap-3' : 'contents'}>
                 <button
-                  key={meta.id}
                   type="button"
                   onClick={() => onNavigate(meta.id)}
                   className="text-left card-apex overflow-hidden flex flex-col justify-between group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7c3aed]"
@@ -203,6 +203,16 @@ export function HomePage({ t, onNavigate }: HomePageProps) {
                     </span>
                   </div>
                 </button>
+                {meta.id === 'apex-fiskalizimi' && (
+                  <a
+                    href="/fiskal-app.html"
+                    className="text-center rounded-xl py-3 font-semibold text-white"
+                    style={{ backgroundColor: meta.accent }}
+                  >
+                    Provoje
+                  </a>
+                )}
+                </div>
               );
             })}
           </div>
